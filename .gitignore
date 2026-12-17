@@ -1,0 +1,16 @@
+raw/
+dataset/
+inspect/
+runs/
+test/
+testmedia/
+data.yaml
+
+*.pt
+*.onnx
+*.engine
+*_ncnn_model/
+!living_map_share/best.pt
+
+__pycache__/
+.vscode/
