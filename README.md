@@ -14,6 +14,8 @@ This repository covers **only**:
 
 It does **not** contain the ONA gateway, the Command Post dashboard, the Executor, ROS 2/Nav2 navigation or RFID reading/writing.
 
+**Status**: development stage. The decision engine and the Pi-side script have only been tested with simulated inputs (a stub detector and a simulated ESP32), and the ESP32 firmware for the JSON protocol is not included. Nothing has been validated on a physical robot.
+
 ## How the pieces fit
 
 ```
@@ -128,7 +130,7 @@ Test split (894 images, mixed sources, **same distribution as training**), YOLOv
 
 Speed on the RTX 4060 laptop: about 7 ms/image in validation; about 12.8 ms inference at 30 FPS (camera-limited) in the live test.
 
-**Real-photo sanity check (8 hand-picked photos, not from any dataset):** fire and smoke were found on all 5 fire/smoke photos, a lying person was detected once (earlier models gave two boxes), a man on stairs was found, a man on a smoky facade only at 0.31 confidence, and an indoor ceiling-leak puddle was **missed**.
+**Real-photo sanity check (8 hand-picked photos, not from any dataset):** fire and smoke were detected on all four photos showing fire (smoke plume, wildfire, forest fire, bonfire). A lying person produced exactly one detection, and a man on stairs was found. A man on a smoky facade was detected only at 0.31 confidence, and the smoke in that image was missed. An indoor ceiling-leak puddle was missed.
 
 **Known limitations**
 
@@ -214,7 +216,7 @@ An earlier draft used a simple text protocol (`V v w`, `STOP`, `DROP`, `ZERO`, `
 
 ## Licence and acknowledgements
 
-- Code in this repository: choose a licence for your own code (e.g. MIT) and add a `LICENSE` file.
+- Released under the GNU Affero General Public License v3.0. See LICENSE. Copyright (C) 2026 Ahmed Ben Ayed.
 - **Ultralytics YOLOv8 is AGPL-3.0** (an enterprise licence is also offered). Check that your use and any redistribution comply.
 - Datasets keep their own licences; credit the D-Fire authors (GAIA) and the Roboflow dataset owners listed above.
 - Challenge: TSYP14 Technical Challenge, IEEE RAS & AESS Tunisia, 2026.
